@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميلسنا | إنشاء حساب</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F4F0E5;
+  color: #40332E;
+  font-family: 'Tajawal', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.logo {
+  text-align: center;
+  color: #702C3C;
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 0;
+}
+
+.english {
+  text-align: center;
+  letter-spacing: 5px;
+  font-size: 12px;
+  color: #702C3C;
+}
+
+h2 {
+  text-align: center;
+  color: #702C3C;
+  font-size: 30px;
+  margin-top: 35px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #D9D0C2;
+  border-radius: 10px;
+  background: #FFFDF8;
+  font-family: inherit;
+  font-size: 16px;
+  color: #40332E;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #702C3C;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #702C3C;
+  color: white;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.notice {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+#message {
+  text-align: center;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+.agreement {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.agreement input {
+  width: auto;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #702C3C;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">ميلسنا</div>
+  <div class="english">MAYLISNA</div>
+
+  <h2>يا مرحبا الساع</h2>
+  <p class="subtitle">أنشئ حسابك المجهول</p>
+
+  <form id="registerForm">
+
+    <label for="username">الاسم المستعار</label>
+    <input
+      id="username"
+      type="text"
+      placeholder="اختر اسمك المستعار"
+      minlength="2"
+      maxlength="30"
+      required
+    >
+
+    <label for="age">العمر</label>
+    <input
+      id="age"
+      type="number"
+      placeholder="أدخل عمرك"
+      min="18"
+      max="120"
+      required
+    >
+
+    <label for="gender">الجنس</label>
+    <select id="gender" required>
+      <option value="">اختر الجنس</option>
+      <option value="male">ذكر</option>
+      <option value="female">أنثى</option>
+    </select>
+
+    <label for="emirate">الإمارة</label>
+    <select id="emirate" required>
+      <option value="">اختر الإمارة</option>
+      <option>أبوظبي</option>
+      <option>دبي</option>
+      <option>الشارقة</option>
+      <option>عجمان</option>
+      <option>أم القيوين</option>
+      <option>رأس الخيمة</option>
+      <option>الفجيرة</option>
+    </select>
+
+    <label class="agreement">
+      <input type="checkbox" required>
+      أقر بأن عمري 18 سنة أو أكثر
+    </label>
+
+    <button id="submitButton" type="submit">
+      ادخل الميلس
+    </button>
+
+  </form>
+
+  <div id="message" role="status"></div>
+
+  <p class="notice">
+    بدون إيميل أو رقم هاتف<br>
+    قد تفقد حسابك عند حذف بيانات المتصفح.
+  </p>
+
+  <a class="back" href="index.html">
+    العودة للرئيسية
+  </a>
+
+</div>
+
+<script type="module">
+
+import { supabase } from './supabase.js';
+
+const form = document.getElementById('registerForm');
+const button = document.getElementById('submitButton');
+const message = document.getElementById('message');
+
+form.addEventListener('submit', async (event) => {
+
+  event.preventDefault();
+
+  const username =
+    document.getElementById('username').value.trim();
+
+  const age =
+    Number(document.getElementById('age').value);
+
+  const gender =
+    document.getElementById('gender').value;
+
+  const emirate =
+    document.getElementById('emirate').value;
+
+  if (
+    username.length < 2 ||
+    username.length > 30 ||
+    !Number.isInteger(age) ||
+    age < 18 ||
+    age > 120
+  ) {
+    message.textContent = 'يرجى التأكد من البيانات.';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'لحظات...';
+  message.textContent = '';
+
+  try {
+
+    const {
+      data: sessionData,
+      error: sessionError
+    } = await supabase.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    let user = sessionData.session?.user;
+
+    if (!user) {
+
+      const { data, error } =
+        await supabase.auth.signInAnonymously();
+
+      if (error) throw error;
+
+      user = data.user;
+    }
+
+    if (!user) {
+      throw new Error('No user session');
+    }
+
+    const { data: existing, error: readError } =
+      await supabase
+        .from('profiles')
+        .select('id')
+        .eq('id', user.id)
+        .maybeSingle();
+
+    if (readError) throw readError;
+
+    if (!existing) {
+
+      const { error: profileError } =
+        await supabase
+          .from('profiles')
+          .insert({
+            id: user.id,
+            username: username,
+            age: age,
+            gender: gender,
+            emirate: emirate,
+            language: 'ar'
+          });
+
+      if (profileError) throw profileError;
+    }
+
+    message.style.color = '#287A4D';
+    message.textContent =
+      'حياك الله في ميلسنا، حسابك جاهز!';
+
+    form.hidden = true;
+
+  } catch (error) {
+
+    console.error(error);
+
+    message.style.color = '#A52A2A';
+    message.textContent =
+      'تعذر إنشاء الحساب، حاول مرة ثانية.';
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = 'ادخل الميلس';
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
