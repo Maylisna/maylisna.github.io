@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ميلسنا | الرئيسية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --burgundy: #782D40;
+  --cream: #F4F0E6;
+  --text: #392B26;
+  --muted: #82766B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  padding-bottom: 100px;
+}
+
+header {
+  background: var(--cream);
+  border-bottom: 1px solid #ded5c9;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 700px;
+  margin: auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--burgundy);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.logo-en {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-align: center;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+h1 {
+  color: var(--burgundy);
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+
+.composer {
+  background: white;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid #e6dfd5;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font: inherit;
+  font-size: 17px;
+  background: transparent;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.publish {
+  background: var(--burgundy);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 30px;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tabs {
+  display: flex;
+  margin: 25px 0;
+  border-bottom: 1px solid #ded5c9;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.tab.active {
+  color: var(--burgundy);
+  border-bottom: 3px solid var(--burgundy);
+  font-weight: 700;
+}
+
+.empty {
+  text-align: center;
+  padding: 55px 20px;
+  background: white;
+  border-radius: 18px;
+}
+
+.empty h3 {
+  color: var(--burgundy);
+}
+
+.empty p {
+  color: var(--muted);
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background: var(--cream);
+  border-top: 1px solid #ded5c9;
+  z-index: 20;
+}
+
+.nav-inner {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-item.active {
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+.nav-item svg {
+  width: 24px;
+  height: 24px;
+}
+
+.add {
+  background: var(--burgundy);
+  color: white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--burgundy);
+}
+
+#notice {
+  text-align: center;
+  color: var(--burgundy);
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="logo">ميلسنا</div>
+      <div class="logo-en">MAYLISNA</div>
+    </div>
+
+    <button class="icon-btn"
+      onclick="comingSoon('الإشعارات')"
+      aria-label="الإشعارات">
+      <i data-lucide="bell"></i>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <h1>يا مرحبا الساع</h1>
+
+  <section class="composer">
+    <textarea id="postText"
+      maxlength="1000"
+      placeholder="شو في خاطرك اليوم؟"
+      aria-label="نص المنشور"></textarea>
+
+    <div class="actions">
+      <button class="publish"
+        onclick="publishPost()">نشر</button>
+    </div>
+  </section>
+
+  <p id="notice" role="status"></p>
+
+  <div class="tabs">
+    <button class="tab active"
+      onclick="changeTab(this)">لك</button>
+
+    <button class="tab"
+      onclick="changeTab(this)">الأحدث</button>
+  </div>
+
+  <section class="empty">
+    <i data-lucide="messages-square"
+      style="color:#782D40;width:40px;height:40px">
+    </i>
+
+    <h3>الميلس ينتظر سوالفكم</h3>
+    <p>كن أول من يبدأ الرمسة</p>
+  </section>
+
+</main>
+
+<nav>
+  <div class="nav-inner">
+
+    <button class="nav-item active"
+      onclick="window.scrollTo(0,0)">
+      <i data-lucide="house"></i>
+      الرئيسية
+    </button>
+
+    <button class="nav-item"
+      onclick="comingSoon('الميالس')">
+      <i data-lucide="users"></i>
+      الميالس
+    </button>
+
+    <button class="nav-item"
+      onclick="document.getElementById('postText').focus()">
+      <span class="add">
+        <i data-lucide="plus"></i>
+      </span>
+      إضافة
+    </button>
+
+    <button class="nav-item"
+      onclick="comingSoon('المحادثات')">
+      <i data-lucide="message-circle"></i>
+      المحادثات
+    </button>
+
+    <button class="nav-item"
+      onclick="comingSoon('الملف الشخصي')">
+      <i data-lucide="user-round"></i>
+      حسابي
+    </button>
+
+  </div>
+</nav>
+
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<script>
+
+if (window.lucide) {
+  lucide.createIcons();
+}
+
+function comingSoon(section) {
+  document.getElementById('notice').textContent =
+    section + ' — قريباً';
+}
+
+function changeTab(button) {
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+
+  button.classList.add('active');
+}
+
+function publishPost() {
+  const content =
+    document.getElementById('postText').value.trim();
+
+  if (!content) {
+    document.getElementById('notice').textContent =
+      'اكتب شي قبل النشر';
+    return;
+  }
+
+  document.getElementById('notice').textContent =
+    'خاصية النشر قيد التجهيز';
+}
+
+</script>
+
+</body>
+</html>
