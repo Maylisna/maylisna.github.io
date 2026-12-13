@@ -17,13 +17,18 @@
   --sand: #BD9B78;
   --coffee: #392824;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   background: var(--cream);
   color: var(--coffee);
   font-family: 'Tajawal', sans-serif;
 }
+
 header {
   padding: 18px 6%;
   display: flex;
@@ -31,12 +36,14 @@ header {
   align-items: center;
   border-bottom: 1px solid #dfcbb8;
 }
+
 .logo {
   font-family: 'Aref Ruqaa', serif;
   font-size: 48px;
   color: var(--burgundy);
   line-height: 1.2;
 }
+
 .brand small {
   display: block;
   letter-spacing: 5px;
@@ -44,6 +51,7 @@ header {
   text-align: center;
   color: var(--burgundy);
 }
+
 button {
   font: inherit;
   cursor: pointer;
@@ -51,40 +59,42 @@ button {
   border-radius: 10px;
   padding: 12px 22px;
 }
+
 .primary {
   background: var(--burgundy);
   color: var(--cream);
   font-weight: 700;
 }
+
 .sadu {
   height: 14px;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      var(--burgundy) 0 8px,
-      var(--cream) 8px 12px,
-      var(--sand) 12px 18px,
-      var(--cream) 18px 22px
-    );
+  background: repeating-linear-gradient(
+    45deg,
+    var(--burgundy) 0 8px,
+    var(--cream) 8px 12px,
+    var(--sand) 12px 18px,
+    var(--cream) 18px 22px
+  );
 }
+
 main {
   max-width: 1100px;
   margin: auto;
   padding: 24px;
 }
+
 .welcome {
   text-align: center;
   padding: 40px 10px;
 }
+
 .welcome h1 {
   font-family: 'Aref Ruqaa', serif;
   color: var(--burgundy);
   font-size: 42px;
   margin: 0;
 }
-.welcome p {
-  font-size: 18px;
-}
+
 .hero {
   background: var(--burgundy);
   color: var(--cream);
@@ -92,25 +102,30 @@ main {
   border-radius: 24px;
   text-align: center;
 }
+
 .hero h2 {
   font-size: 34px;
   margin: 0;
 }
+
 .hero button {
   background: var(--cream);
   color: var(--burgundy);
   font-weight: 800;
   margin-top: 12px;
 }
+
 .section-title {
   color: var(--burgundy);
   margin-top: 35px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
+
 .card {
   background: #fffaf3;
   border: 1px solid #e3d2bf;
@@ -120,18 +135,22 @@ main {
   color: var(--coffee);
   transition: .2s;
 }
+
 .card:hover {
   transform: translateY(-3px);
   border-color: var(--burgundy);
 }
+
 .card h3 {
   color: var(--burgundy);
   margin: 12px 0 8px;
 }
+
 .card p {
   font-size: 14px;
   line-height: 1.6;
 }
+
 .card svg {
   width: 34px;
   height: 34px;
@@ -139,22 +158,26 @@ main {
   fill: none;
   stroke-width: 1.6;
 }
+
 .daily {
   margin: 28px 0;
   background: #ead9c8;
   padding: 25px;
   border-radius: 18px;
 }
+
 .daily h3 {
   color: var(--burgundy);
   margin-top: 0;
 }
+
 footer {
   padding: 25px;
   text-align: center;
   border-top: 1px solid #dfcbb8;
   font-size: 13px;
 }
+
 dialog {
   width: min(92%, 420px);
   background: var(--cream);
@@ -163,17 +186,21 @@ dialog {
   padding: 25px;
   color: var(--coffee);
 }
+
 dialog::backdrop {
   background: #39282488;
 }
+
 dialog h2 {
   color: var(--burgundy);
 }
+
 label {
   display: block;
   margin-top: 14px;
   font-weight: 700;
 }
+
 input, select {
   width: 100%;
   padding: 12px;
@@ -183,22 +210,34 @@ input, select {
   background: #fffaf3;
   font: inherit;
 }
+
 .actions {
   display: flex;
   gap: 10px;
   margin-top: 20px;
 }
+
 .notice {
   font-size: 12px;
   line-height: 1.7;
 }
+
 @media(max-width: 650px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  main { padding: 16px; }
-  .welcome h1 { font-size: 34px; }
-  .logo { font-size: 38px; }
+
+  main {
+    padding: 16px;
+  }
+
+  .welcome h1 {
+    font-size: 34px;
+  }
+
+  .logo {
+    font-size: 38px;
+  }
 }
 </style>
 </head>
@@ -210,6 +249,7 @@ input, select {
     <div class="logo">ميلسنا</div>
     <small>MAYLISNA</small>
   </div>
+
   <button class="primary" onclick="openAccount()">
     حسابي
   </button>
@@ -221,15 +261,16 @@ input, select {
 
 <section class="welcome">
   <h1>يا مرحبا الساع</h1>
-  <p>دار تجمعنا، ورمسة تقرّبنا.</p>
-  <small>للمواطنين والمقيمين والزوار في الإمارات</small>
 </section>
 
 <section class="hero">
   <h2>فضفض</h2>
   <p>مرات كل اللي نحتاجه حد يسمعنا.</p>
   <p>خذ راحتك، الميلس ميلسك.</p>
-  <button onclick="openAccount()">ابدأ المحادثة</button>
+
+  <button onclick="openAccount()">
+    ابدأ المحادثة
+  </button>
 </section>
 
 <h2 class="section-title">اكتشف ميلسنا</h2>
@@ -242,6 +283,7 @@ input, select {
     <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
     <path d="M17 4a3 3 0 0 1 0 6M18 13a5 5 0 0 1 4 5v3"/>
   </svg>
+
   <h3>المحادثات الجماعية</h3>
   <p>تواصل مع أشخاص من مختلف الإمارات.</p>
 </button>
@@ -251,6 +293,7 @@ input, select {
     <path d="M4 4h16v13H9l-5 4z"/>
     <path d="M8 8h8M8 12h5"/>
   </svg>
+
   <h3>هواجيس</h3>
   <p>شارك أفكارك ومشاعرك بدون أسامي.</p>
 </button>
@@ -260,6 +303,7 @@ input, select {
     <rect x="2" y="4" width="20" height="16" rx="2"/>
     <path d="m2 5 10 8L22 5"/>
   </svg>
+
   <h3>رسالة لمجهول</h3>
   <p>كلام من القلب، بدون عنوان.</p>
 </button>
@@ -269,6 +313,7 @@ input, select {
     <rect x="2" y="6" width="20" height="13" rx="5"/>
     <path d="M6 12h6M9 9v6M16 11h1M19 14h1"/>
   </svg>
+
   <h3>ألعابنا</h3>
   <p>ألعاب وأسئلة وتحديات ممتعة.</p>
 </button>
@@ -278,6 +323,7 @@ input, select {
     <path d="M3 3h7l2 3 2-3h7v17h-7l-2 2-2-2H3z"/>
     <path d="M12 6v16"/>
   </svg>
+
   <h3>يومياتي</h3>
   <p>مساحتك الخاصة لكل اللي بخاطرك.</p>
 </button>
@@ -287,6 +333,7 @@ input, select {
     <path d="M4 8h16l2 14H2z"/>
     <path d="M8 8V5a4 4 0 0 1 8 0v3"/>
   </svg>
+
   <h3>دكان ميلسنا</h3>
   <p>منتجات بروح إماراتية. قريباً.</p>
 </button>
@@ -296,6 +343,7 @@ input, select {
 <section class="daily">
   <h3>طاري اليوم</h3>
   <p>شو أكثر شي تحبه في الإمارات؟</p>
+
   <button class="primary" onclick="comingSoon()">
     شاركنا إجابتك
   </button>
@@ -312,18 +360,30 @@ input, select {
 </footer>
 
 <dialog id="account">
+
   <h2>إنشاء حساب مجهول</h2>
+
   <p class="notice">
     هذا نموذج تجريبي للتسجيل.
     لا يتم إرسال بياناتك أو حفظها حالياً.
   </p>
 
   <form id="accountForm">
+
     <label>الاسم المستعار</label>
-    <input maxlength="30" placeholder="Anonymous" required>
+    <input
+      maxlength="30"
+      placeholder="Anonymous"
+      required
+    >
 
     <label>العمر</label>
-    <input type="number" min="18" max="120" required>
+    <input
+      type="number"
+      min="18"
+      max="120"
+      required
+    >
 
     <label>الجنس</label>
     <select required>
@@ -351,17 +411,23 @@ input, select {
     </select>
 
     <div class="actions">
+
       <button type="submit" class="primary">
         إنشاء الحساب
       </button>
+
       <button type="button" onclick="closeAccount()">
         إغلاق
       </button>
+
     </div>
+
   </form>
+
 </dialog>
 
 <script>
+
 const account = document.getElementById('account');
 
 function openAccount() {
@@ -379,8 +445,12 @@ function comingSoon() {
 document.getElementById('accountForm')
 .addEventListener('submit', function(event) {
   event.preventDefault();
-  alert('تمت تجربة النموذج. إنشاء الحسابات الفعلية يحتاج ربط قاعدة البيانات.');
+
+  alert(
+    'تمت تجربة النموذج. إنشاء الحسابات الفعلية يحتاج ربط قاعدة البيانات.'
+  );
 });
+
 </script>
 
 </body>
